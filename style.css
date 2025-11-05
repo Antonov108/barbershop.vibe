@@ -1,0 +1,1004 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: 
+        linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)),
+        url('photo_2025-10-30_18-26-04.jpg') center/cover fixed no-repeat;
+    min-height: 100vh;
+    padding: 20px;
+    color: #ffffff;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Контактная информация */
+.contact-header {
+    position: absolute;
+    top: 380px;
+    right: 0;
+    text-align: right;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    width: 320px;
+    z-index: 10;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 12px;
+    font-size: 0.95rem;
+    color: #ffffff;
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+    line-height: 1.4;
+}
+
+.contact-item:hover {
+    opacity: 1;
+}
+
+.contact-item .icon {
+    font-size: 1.1rem;
+    color: #ffffff;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.contact-item .text {
+    text-align: right;
+    color: #ffffff;
+    flex: 1;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-top: 20px;
+    position: relative;
+    z-index: 5;
+}
+
+.logo {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, #8B7355 0%, #A52A2A 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #ffffff;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.header p {
+    font-size: 1.2rem;
+    color: #ffffff;
+    opacity: 0.8;
+    font-weight: 300;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* Карточки */
+.card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.card h2 {
+    color: #ffffff;
+    margin-bottom: 25px;
+    font-size: 1.6rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.card h3 {
+    color: #ffffff;
+    margin: 25px 0 15px 0;
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+/* Кнопки администратора */
+.admin-login-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px 24px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    margin-top: 20px;
+}
+
+.admin-login-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+
+/* Сетка барберов */
+.barber-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.barber-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    color: #ffffff;
+}
+
+.barber-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-5px);
+    color: #ffffff;
+}
+
+.barber-card.selected {
+    background: linear-gradient(135deg, rgba(139, 115, 85, 0.3) 0%, rgba(165, 42, 42, 0.3) 100%);
+    border-color: rgba(139, 115, 85, 0.5);
+    box-shadow: 0 8px 25px rgba(139, 115, 85, 0.3);
+    color: #ffffff;
+}
+
+.barber-card .photo {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    opacity: 0.9;
+    color: #ffffff;
+}
+
+.barber-card .name {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+    color: #ffffff;
+}
+
+.barber-card .experience {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    color: #ffffff;
+}
+
+/* Сетка дат */
+.date-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.date-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 18px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    color: #ffffff;
+}
+
+.date-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+
+.date-btn.selected {
+    background: linear-gradient(135deg, rgba(139, 115, 85, 0.3) 0%, rgba(165, 42, 42, 0.3) 100%);
+    border-color: rgba(139, 115, 85, 0.5);
+    color: #ffffff;
+}
+
+.date-btn.disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    color: #ffffff;
+}
+
+.date-btn .day {
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+    opacity: 0.8;
+    color: #ffffff;
+}
+
+.date-btn .date {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #ffffff;
+}
+
+/* Сетка времени */
+.time-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.time-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 15px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.time-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+
+.time-btn.selected {
+    background: linear-gradient(135deg, rgba(139, 115, 85, 0.3) 0%, rgba(165, 42, 42, 0.3) 100%);
+    border-color: rgba(139, 115, 85, 0.5);
+    color: #ffffff;
+}
+
+/* Список услуг */
+.service-list {
+    margin-top: 15px;
+}
+
+.service-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    min-height: 80px;
+    color: #ffffff;
+}
+
+.service-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateX(5px);
+    color: #ffffff;
+}
+
+.service-card.selected {
+    background: linear-gradient(135deg, rgba(139, 115, 85, 0.3) 0%, rgba(165, 42, 42, 0.3) 100%);
+    border-color: rgba(139, 115, 85, 0.5);
+    color: #ffffff;
+}
+
+.service-info {
+    flex: 1;
+    min-width: 0;
+    margin-right: 15px;
+}
+
+.service-info .name {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    word-wrap: break-word;
+    color: #ffffff;
+}
+
+.service-info .duration {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+.service-price {
+    font-weight: bold;
+    font-size: 1.2rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-align: right;
+    min-width: 80px;
+    color: #ffffff;
+}
+
+/* Формы */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #ffffff;
+}
+
+.form-input {
+    width: 100%;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    color: #ffffff;
+    backdrop-filter: blur(10px);
+}
+
+.form-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.form-input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(139, 115, 85, 0.5);
+    box-shadow: 0 0 0 2px rgba(139, 115, 85, 0.2);
+    color: #ffffff;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #8B7355 0%, #A52A2A 100%);
+    color: #ffffff;
+    border: none;
+    padding: 18px 30px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    width: 100%;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(139, 115, 85, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(139, 115, 85, 0.4);
+    color: #ffffff;
+}
+
+.btn-primary:disabled {
+    background: rgba(255, 255, 255, 0.1);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    backdrop-filter: blur(10px);
+}
+
+/* Сообщения */
+.success-message {
+    background: rgba(139, 115, 85, 0.1);
+    color: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 25px;
+    border: 1px solid rgba(139, 115, 85, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.error-message {
+    background: rgba(165, 42, 42, 0.1);
+    color: #ffffff;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 25px;
+    border: 1px solid rgba(165, 42, 42, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    color: #ffffff;
+    opacity: 0.5;
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
+.loading {
+    text-align: center;
+    padding: 30px;
+    color: #8B7355;
+    font-size: 1.1rem;
+}
+
+.booking-summary {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border-left: 4px solid #8B7355;
+    backdrop-filter: blur(10px);
+    color: #ffffff;
+}
+
+/* === АДМИН-ПАНЕЛЬ СТИЛИ === */
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.admin-header h1 {
+    color: #ffffff;
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+.admin-logout-btn {
+    background: #8B7355;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.admin-logout-btn:hover {
+    background: #A52A2A;
+}
+
+.admin-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.admin-card h2 {
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    border-bottom: 2px solid #8B7355;
+    padding-bottom: 10px;
+}
+
+/* Статистика */
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.stat-item:hover {
+    transform: translateY(-2px);
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #8B7355;
+    display: block;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+.master-info {
+  opacity: 1 !important;
+}
+
+.schedule-time, .schedule-days {
+  opacity: 1 !important;
+}
+
+.service-duration{
+  opacity: 1 !important;
+}
+
+/* Управление мастерами */
+.masters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.master-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.master-card:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+}
+
+.master-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.master-name {
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.master-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-edit, .btn-delete {
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.btn-edit:hover {
+    background: #28a745;
+    border-color: #28a745;
+}
+
+.btn-delete:hover {
+    background: #dc3545;
+    border-color: #dc3545;
+}
+
+.master-info {
+    font-size: 0.9rem;
+    color: #ffffff;
+    opacity: 0.8;
+    margin-bottom: 5px;
+}
+
+.master-schedule {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.schedule-time, .schedule-days {
+    font-size: 0.85rem;
+    color: #ffffff;
+    opacity: 0.7;
+    margin-bottom: 3px;
+}
+
+.master-bookings {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: #8B7355;
+    font-weight: 500;
+}
+
+/* Форма мастера */
+.master-form-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.master-form {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.master-form h3 {
+    color: #ffffff;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 1.4rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.days-selector {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.day-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.day-checkbox input {
+    margin: 0;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.form-actions .btn-primary {
+    width: auto;
+    flex: 1;
+}
+
+.form-actions .btn-secondary {
+    width: auto;
+    flex: 1;
+}
+
+/* Таблица записей */
+.table-container {
+    overflow-x: auto;
+    margin-bottom: 15px;
+}
+
+.bookings-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.bookings-table th,
+.bookings-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.bookings-table th {
+    background: rgba(255, 255, 255, 0.2);
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.bookings-table tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.table-actions {
+    margin-top: 15px;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+/* Список услуг в админке */
+.services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.service-item {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s ease;
+}
+
+.service-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.service-info {
+    flex: 1;
+}
+
+.service-name {
+    font-weight: 500;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.service-duration {
+    font-size: 0.9rem;
+    color: #ffffff;
+    opacity: 0.7;
+}
+
+.service-price {
+    font-weight: bold;
+    color: #8B7355;
+    margin-right: 15px;
+}
+
+.service-bookings {
+    font-size: 0.85rem;
+    color: #8B7355;
+}
+
+/* Форма входа */
+.login-form {
+    max-width: 450px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+    .contact-header {
+        position: static;
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto 30px;
+        text-align: center;
+    }
+    
+    .contact-item {
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .contact-item .text {
+        text-align: center;
+    }
+    
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .barber-grid {
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    }
+    
+    .admin-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .logo {
+        width: 100px;
+        height: 100px;
+        font-size: 1.5rem;
+    }
+    
+    .contact-header {
+        padding: 20px;
+    }
+    
+    .header {
+        padding-top: 10px;
+    }
+    
+    .masters-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .days-selector {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .bookings-table {
+        font-size: 0.8rem;
+    }
+    
+    .bookings-table th,
+    .bookings-table td {
+        padding: 8px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .service-card {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+    
+    .service-info {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+    
+    .service-price {
+        text-align: center;
+    }
+    
+    .contact-header {
+        width: 100%;
+        padding: 15px;
+    }
+    
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .service-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .service-price {
+        margin-right: 0;
+    }
+    
+    .days-selector {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.barber-card, .date-btn, .time-btn, .service-card {
+    animation: fadeIn 0.4s ease-out;
+}
+
+.contact-header {
+    animation: fadeIn 0.8s ease-out;
+}
+
+.master-card, .service-item {
+    animation: fadeIn 0.5s ease-out;
+}
